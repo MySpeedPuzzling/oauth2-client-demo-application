@@ -104,22 +104,6 @@ function escapeHtml(?string $value): string
     return htmlspecialchars($value ?? '', ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
 }
 
-/**
- * Build a full image URL from the avatar value returned by the API.
- *
- * The API returns a storage path (e.g. "avatars/018b9c2b-….png"), not a URL.
- * Images are served, resized, by the MySpeedPuzzling image CDN.
- */
-function avatarUrl(string $avatar): string
-{
-    // Already an absolute URL, nothing to build
-    if (preg_match('~^https?://~i', $avatar) === 1) {
-        return $avatar;
-    }
-
-    return 'https://img.myspeedpuzzling.com/preset:puzzle_small/plain/' . ltrim($avatar, '/');
-}
-
 // ──────────────────────────────────────────────
 // Route Handlers
 // ──────────────────────────────────────────────
@@ -465,8 +449,8 @@ function renderProfileCard(array $profile): void
         <div class="p-6">
             <!-- Avatar & Name -->
             <div class="flex items-center gap-4 mb-6">
-                <?php if (!empty($profile['avatar'])): ?>
-                    <img src="<?= escapeHtml(avatarUrl($profile['avatar'])) ?>"
+                <?php if (!empty($profile['avatar_url'])): ?>
+                    <img src="<?= escapeHtml($profile['avatar_url']) ?>"
                          alt="Avatar"
                          class="w-16 h-16 rounded-full object-cover ring-2 ring-brand-50">
                 <?php else: ?>
